@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Comisiones - Documentación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h3 {
+            color: #2a5298;
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #2a5298;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .get { background: #61affe; color: white; }
+        .post { background: #49cc90; color: white; }
+        
+        .url {
+            font-family: monospace;
+            background: #f1f3f4;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: block;
+            margin: 0.5rem 0;
+            word-break: break-all;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input[type="file"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #1e3c72;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .test-area {
+            margin-top: 2rem;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .response-area {
+            background: #f8f9fa;
+            border: 1px solid #eaeaea;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1rem;
+            color: #6c757d;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .test-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>API Comisiones</h1>
+            <p class="subtitle">Documentación y Gestor de Datos</p>
+        </header>
+        
+        <div class="card">
+            <h2>Descripción General</h2>
+            <p>Esta API permite gestionar documentos de comisiones con operaciones para consultar y actualizar datos. Los datos se almacenan en un archivo JSON que puede ser actualizado mediante esta interfaz.</p>
+        </div>
+        
+        <div class="card">
+            <h2>Endpoints Disponibles</h2>
+            
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <strong>Consultar Documentos</strong>
+                <div class="url">http://localhost:2181/Api_Comisiones_Prueba/api.php</div>
+                <p>Devuelve todos los documentos almacenados en formato JSON.</p>
+                
+                <h3>Respuesta Exitosa</h3>
+                <pre><code>{
+    "Error": 0,
+    "ListaDocumentos": [
+        // Array de documentos
+    ],
+    "Message": "TRANSACCION PROCESADA."
+}</code></pre>
+            </div>
+            
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <strong>Actualizar Documento</strong>
+                <div class="url">http://localhost:2181/Api_Comisiones_Prueba/update.php</div>
+                <p>Actualiza un documento específico basado en el número de comprobante.</p>
+                
+                <h3>Payload Requerido</h3>
+                <pre><code>{
+    "Tipo": "1",
+    "Estado": "1", 
+    "NumeroComprobante": "00100179",
+    "Clave": "",
+    "ClaveRelacionada": "",
+    "ObservacionesBN": "En proceso"
+}</code></pre>
+                
+                <h3>Respuesta Exitosa</h3>
+                <pre><code>{
+    "Error": 0,
+    "Message": "Documento actualizado correctamente",
+    "NumeroComprobante": "00100179"
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Gestión de Archivo de Datos</h2>
+            <p>Sube un archivo JSON para actualizar los datos de la API. El archivo debe tener la estructura correcta.</p>
+            
+            <div id="alert" class="alert"></div>
+            
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="jsonFile">Seleccionar archivo JSON:</label>
+                    <input type="file" id="jsonFile" name="jsonFile" accept=".json" required>
+                </div>
+                <button type="submit">Subir y Actualizar Datos</button>
+            </form>
+            
+            <div class="test-area">
+                <h3>Probar Endpoints</h3>
+                <p>Prueba los endpoints directamente desde esta interfaz:</p>
+                
+                <div class="test-buttons">
+                    <button id="testGet">Probar GET /api.php</button>
+                    <button id="testUpdate">Probar POST /update.php</button>
+                </div>
+                
+                <div class="response-area" id="responseArea">
+                    <p>La respuesta aparecerá aquí...</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>José Andrés Brenes Arce - API Comisiones &copy; 2025 - Documentación Técnica</p>
+        </footer>
+    </div>
+
+    <script>
+        // Manejar el envío del formulario de subida de archivo
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('jsonFile');
+            const file = fileInput.files[0];
+            const alert = document.getElementById('alert');
+            
+            if (!file) {
+                showAlert('Por favor selecciona un archivo JSON', 'error');
+                return;
+            }
+            
+            // Validar que sea un archivo JSON
+            if (file.type !== 'application/json' && !file.name.endsWith('.json')) {
+                showAlert('Por favor selecciona un archivo JSON válido', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('jsonFile', file);
+            
+            // Enviar el archivo al servidor
+            fetch('upload.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.Error === 0) {
+                    showAlert('Archivo actualizado correctamente', 'success');
+                    document.getElementById('uploadForm').reset();
+                } else {
+                    showAlert('Error: ' + data.Message, 'error');
+                }
+            })
+            .catch(error => {
+                showAlert('Error al subir el archivo: ' + error.message, 'error');
+            });
+        });
+        
+        // Probar endpoint GET
+        document.getElementById('testGet').addEventListener('click', function() {
+            const responseArea = document.getElementById('responseArea');
+            responseArea.innerHTML = '<p>Realizando solicitud GET...</p>';
+            
+            fetch('api.php')
+                .then(response => response.json())
+                .then(data => {
+                    responseArea.innerHTML = '<pre><code>' + JSON.stringify(data, null, 2) + '</code></pre>';
+                })
+                .catch(error => {
+                    responseArea.innerHTML = '<p>Error: ' + error.message + '</p>';
+                });
+        });
+        
+        // Probar endpoint POST (update)
+        document.getElementById('testUpdate').addEventListener('click', function() {
+            const responseArea = document.getElementById('responseArea');
+            responseArea.innerHTML = '<p>Realizando solicitud POST...</p>';
+            
+            const payload = {
+                "Tipo": "1",
+                "Estado": "1", 
+                "NumeroComprobante": "00100179",
+                "Clave": "",
+                "ClaveRelacionada": "",
+                "ObservacionesBN": "En proceso"
+            };
+            
+            fetch('update.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                responseArea.innerHTML = '<pre><code>' + JSON.stringify(data, null, 2) + '</code></pre>';
+            })
+            .catch(error => {
+                responseArea.innerHTML = '<p>Error: ' + error.message + '</p>';
+            });
+        });
+        
+        // Función para mostrar alertas
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = 'alert';
+            
+            if (type === 'success') {
+                alert.classList.add('alert-success');
+            } else if (type === 'error') {
+                alert.classList.add('alert-error');
+            }
+            
+            alert.style.display = 'block';
+            
+            // Ocultar la alerta después de 5 segundos
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
